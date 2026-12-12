@@ -410,8 +410,7 @@
         </div>
         <div class="email-body">
           <div class="email-copy">
-            Sounds good &mdash; we'll have the revised schedule over by Thursday morning.<br /><br />
-            Thank you,
+            Sounds good &mdash; we'll have the revised schedule over by Thursday morning.
           </div>
           <div class="sig-stage" id="sigPreview"></div>
         </div>
@@ -515,17 +514,26 @@
         rows.push('<tr><td style="font-size:9px;line-height:13px;mso-line-height-rule:exactly;font-weight:600;letter-spacing:0.1em;color:#646B7A;padding:0;white-space:nowrap;">EST. 1984 <span style="color:#0028CC;padding:0 2px;">&middot;</span> NY &middot; NJ &middot; FL</td></tr>');
 
         return (
-'<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#0A0D18;">' +
+'<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">' +
   '<tr>' +
-    '<td valign="middle" style="padding:0 16px 0 0;vertical-align:middle;">' +
-      '<a href="https://montanacontracting.com" target="_blank" style="text-decoration:none;border:0;">' +
-        '<img src="' + logoSrc + '" alt="Montana Contracting" width="46" height="38" style="display:block;border:0;outline:none;text-decoration:none;width:46px;height:38px;" />' +
-      '</a>' +
-    '</td>' +
-    '<td width="1" style="width:1px;background-color:#DCDFE7;padding:0;font-size:0;line-height:0;">&nbsp;</td>' +
-    '<td valign="middle" style="padding:0 0 0 16px;vertical-align:middle;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">' +
-        rows.join('') +
+    '<td style="font-family:Aptos,Calibri,-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:11pt;line-height:15pt;mso-line-height-rule:exactly;color:#000000;padding:0 0 14px 0;">Thank you,</td>' +
+  '</tr>' +
+  '<tr>' +
+    '<td style="padding:0;">' +
+      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#0A0D18;">' +
+        '<tr>' +
+          '<td valign="middle" style="padding:0 16px 0 0;vertical-align:middle;">' +
+            '<a href="https://montanacontracting.com" target="_blank" style="text-decoration:none;border:0;">' +
+              '<img src="' + logoSrc + '" alt="Montana Contracting" width="46" height="38" style="display:block;border:0;outline:none;text-decoration:none;width:46px;height:38px;" />' +
+            '</a>' +
+          '</td>' +
+          '<td width="1" style="width:1px;background-color:#DCDFE7;padding:0;font-size:0;line-height:0;">&nbsp;</td>' +
+          '<td valign="middle" style="padding:0 0 0 16px;vertical-align:middle;">' +
+            '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">' +
+              rows.join('') +
+            '</table>' +
+          '</td>' +
+        '</tr>' +
       '</table>' +
     '</td>' +
   '</tr>' +
@@ -549,6 +557,8 @@
         const hostedLogo = els.logoUrl.value.trim() || 'https://montanacontracting.com/assets/montana-m-logo.png';
         const html = buildSignatureHTML(hostedLogo);
         const plain = [
+          'Thank you,',
+          '',
           els.fullName.value.trim(),
           els.jobTitle.value.trim(),
           'MONTANA / CONTRACTING',
@@ -558,7 +568,7 @@
           els.emailAddr.value.trim(),
           'montanacontracting.com',
           'EST. 1984 · NY · NJ · FL'
-        ].filter(Boolean).join('\n');
+        ].filter((v, i) => i === 1 || Boolean(v)).join('\n');
 
         try {
           if (navigator.clipboard && window.ClipboardItem) {
