@@ -267,6 +267,16 @@
       "source": "/areas/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/signature/index.html",
+      "destination": "/signature/",
+      "permanent": true
+    },
+    {
+      "source": "/signature",
+      "destination": "/signature/",
+      "permanent": true
     }
   ]
 }
