@@ -133,31 +133,6 @@
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(0, 40, 204, 0.10);
     }
-    .style-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .style-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--slate);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: center;
-    }
-    .style-btn.active {
-      border-color: var(--blue);
-      background: rgba(0, 40, 204, 0.05);
-      color: var(--blue);
-    }
     details.advanced {
       margin-top: 14px;
       padding-top: 12px;
@@ -370,11 +345,6 @@
     <section class="panel">
       <h2 class="panel-title">Your Details</h2>
 
-      <div class="style-toggle" role="group" aria-label="Signature Style">
-        <button type="button" class="style-btn active" data-style="originalA">Original A (Standard)</button>
-        <button type="button" class="style-btn" data-style="stamp3B">3B Clean Frame</button>
-      </div>
-
       <div class="field">
         <label for="fullName">Full Name</label>
         <input id="fullName" type="text" value="Matt Nicosia" autocomplete="name" />
@@ -441,7 +411,7 @@
         <div class="email-body">
           <div class="email-copy">
             Sounds good &mdash; we'll have the revised schedule over by Thursday morning.<br /><br />
-            Best,
+            Thank you,
           </div>
           <div class="sig-stage" id="sigPreview"></div>
         </div>
@@ -475,7 +445,6 @@
       const PREVIEW_LOGO_DATA_URI = "data:image/png;base64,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";
 
       const state = {
-        style: 'originalA',
         mode: 'light'
       };
 
@@ -524,56 +493,6 @@
         const officeHref = cleanTel(office, ext);
         const mobileHref = cleanTel(mobile, '');
 
-        if (state.style === 'stamp3B') {
-          const phoneRows = [];
-          if (officeDisplay) {
-            phoneRows.push('<div style="font-size:11.5px;line-height:17px;mso-line-height-rule:exactly;color:#0A0D18;font-weight:500;padding-bottom:1px;"><a href="tel:' + officeHref + '" style="color:#0A0D18;text-decoration:none;"><span style="color:#0A0D18;text-decoration:none;">' + officeDisplay + '</span></a></div>');
-          }
-          if (mobile) {
-            phoneRows.push('<div style="font-size:11.5px;line-height:17px;mso-line-height-rule:exactly;color:#525866;font-weight:400;padding-bottom:1px;"><a href="tel:' + mobileHref + '" style="color:#525866;text-decoration:none;"><span style="color:#525866;text-decoration:none;">' + esc(mobile) + ' (M)</span></a></div>');
-          }
-          return (
-'<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;border-spacing:0;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#0A0D18;width:252px;max-width:252px;border:1px solid #DCDFE7;background-color:#FFFFFF;">' +
-  '<tr>' +
-    '<td style="padding:12px 14px 11px 14px;border-bottom:1px solid #E6E8EF;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;width:100%;">' +
-        '<tr>' +
-          '<td valign="middle" style="vertical-align:middle;">' +
-            '<div style="font-size:15px;line-height:18px;mso-line-height-rule:exactly;font-weight:700;color:#0A0D18;letter-spacing:-0.015em;">' + name + '</div>' +
-            (title ? '<div style="font-size:11.5px;line-height:15px;mso-line-height-rule:exactly;font-weight:400;color:#646B7A;padding-top:2px;">' + title + '</div>' : '') +
-          '</td>' +
-          '<td valign="middle" align="right" style="vertical-align:middle;text-align:right;padding-left:10px;">' +
-            '<a href="https://montanacontracting.com" target="_blank" style="text-decoration:none;border:0;">' +
-              '<img src="' + logoSrc + '" alt="Montana Contracting" width="40" height="33" style="display:inline-block;border:0;outline:none;text-decoration:none;width:40px;height:33px;" />' +
-            '</a>' +
-          '</td>' +
-        '</tr>' +
-      '</table>' +
-    '</td>' +
-  '</tr>' +
-  '<tr>' +
-    '<td style="padding:10px 14px 10px 14px;border-bottom:1px solid #E6E8EF;">' +
-      '<div style="font-size:10px;line-height:14px;mso-line-height-rule:exactly;font-weight:700;letter-spacing:0.08em;color:#0A0D18;padding-bottom:6px;">MONTANA <span style="color:#0028CC;">/</span> CONTRACTING</div>' +
-      phoneRows.join('') +
-      '<div style="font-size:11.5px;line-height:17px;mso-line-height-rule:exactly;font-weight:500;padding-bottom:5px;"><a href="https://montanacontracting.com" target="_blank" style="color:#0028CC;text-decoration:none;"><span style="color:#0028CC;text-decoration:none;">montanacontracting.com</span></a></div>' +
-      (addr ? '<div style="font-size:10.5px;line-height:15px;mso-line-height-rule:exactly;color:#7A818F;white-space:nowrap;">' + addr + '</div>' : '') +
-    '</td>' +
-  '</tr>' +
-  '<tr>' +
-    '<td style="padding:7px 14px;background-color:#F7F8FA;">' +
-      '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;width:100%;">' +
-        '<tr>' +
-          '<td style="font-size:9px;line-height:12px;font-weight:600;letter-spacing:0.1em;color:#7A818F;text-align:left;">EST. 1984</td>' +
-          '<td style="font-size:9px;line-height:12px;font-weight:700;letter-spacing:0.1em;color:#0A0D18;text-align:right;">NY <span style="color:#0028CC;">&middot;</span> NJ <span style="color:#0028CC;">&middot;</span> FL</td>' +
-        '</tr>' +
-      '</table>' +
-    '</td>' +
-  '</tr>' +
-'</table>'
-          );
-        }
-
-        // Default: Original A (Winner)
         const rows = [];
         rows.push('<tr><td style="font-size:15px;line-height:19px;mso-line-height-rule:exactly;font-weight:700;color:#0A0D18;letter-spacing:-0.015em;padding:0;">' + name + '</td></tr>');
         if (title) {
@@ -687,15 +606,6 @@
 
       ['fullName','jobTitle','officePhone','officeExt','mobilePhone','emailAddr','officeAddr','logoUrl']
         .forEach(id => els[id].addEventListener('input', render));
-
-      document.querySelectorAll('.style-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.style = btn.dataset.style;
-          render();
-        });
-      });
 
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
