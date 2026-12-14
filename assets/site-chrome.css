@@ -5,7 +5,7 @@
   padding:1.6rem clamp(1.2rem,4vw,3.5rem);
   transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease);}
 .nav--solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);padding-top:1rem;padding-bottom:1rem;box-shadow:0 1px 0 var(--line)}
-.nav__logo{display:flex;align-items:center;height:28px}
+.nav__logo{display:flex;align-items:center;height:40px}
 .nav__logo img{height:100%;width:auto;display:block}
 .nav__logo .logo-dark{display:none}
 .nav--solid .nav__logo .logo-light{display:none}
