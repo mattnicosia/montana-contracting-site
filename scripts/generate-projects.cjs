@@ -42,6 +42,12 @@ function img(src, target, sizes, attrs) {
   return `<img src="${sized(src, target)}"${set ? ` srcset="${set}" sizes="${sizes}"` : ''} ${attrs}>`;
 }
 const largest = src => sized(src, 99999);
+// Optional per-project crop for the detail-page hero, e.g. "center 10%".
+const heroPos = p => {
+  if (!p.heroPosition) return '';
+  if (!/^[a-z0-9%. ]+$/i.test(p.heroPosition)) throw new Error('Invalid heroPosition for ' + p.slug);
+  return ` style="object-position:${p.heroPosition}"`;
+};
 
 function documentHTML(title, summary, route, image, body, gallery = false, extra = '') {
   return `<!doctype html>
@@ -95,7 +101,7 @@ function detail(p, next) {
   const press = p.press?.length ? `<section class="pd__press" aria-label="Press"><h2 class="pd__gallery-head"><i aria-hidden="true"></i>As featured in</h2><div class="pd__press-links">${p.press.map(pr => `<a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.outlet)}</a>`).join('<span aria-hidden="true">·</span>')}</div></section>` : '';
   const hero = p.video
     ? `<video controls muted loop playsinline preload="none" poster="${sized(p.images[0], 1600)}" aria-label="${esc(p.title)} project film" data-hero-film><source src="${asset(p.video)}" type="video/mp4"><a href="${asset(p.video)}">Watch the project film</a></video><a class="pd__hero-open" href="${largest(p.images[0])}" data-gallery-image aria-label="Open ${esc(p.title)} image 1">View photograph</a>`
-    : `<a class="pd__hero-photo" href="${largest(p.images[0])}" data-gallery-image aria-label="Open ${esc(p.title)} image 1">${img(p.images[0], 1600, '(max-aspect-ratio: 4/3) 130vh, 100vw', `alt="${esc(p.title)}" fetchpriority="high"`)}</a>`;
+    : `<a class="pd__hero-photo" href="${largest(p.images[0])}" data-gallery-image aria-label="Open ${esc(p.title)} image 1">${img(p.images[0], 1600, '(max-aspect-ratio: 4/3) 130vh, 100vw', `alt="${esc(p.title)}" fetchpriority="high"${heroPos(p)}`)}</a>`;
   const ld = {'@context':'https://schema.org','@graph':[
     {'@type':'BreadcrumbList','itemListElement':[
       {'@type':'ListItem',position:1,name:'Home',item:origin + '/'},
