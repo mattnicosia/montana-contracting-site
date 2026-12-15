@@ -1,23 +1,31 @@
-/* Google Analytics 4 for montanacontracting.com.
-   One tag per page: every page loads this file and nothing else from Google.
-   gtag.js loads after the page finishes, so it never competes with the hero image.
+/* Google Analytics 4 and Google Tag Manager for montanacontracting.com.
+   Every page loads this file and nothing else from Google.
+   GA4 is set up here, once. The Tag Manager container (GTM-M8DZTNN6) must not add
+   its own GA4 tag for G-1YKLCTB80N, or every visit is counted twice.
+   gtag.js and gtm.js load after the page finishes, so they never compete with the hero image.
    Calls made before it arrives wait in dataLayer and are sent once it loads.
    Only the production host reports, so local builds, previews and tests stay out of the data. */
 (function () {
   'use strict';
   var ID = 'G-1YKLCTB80N';
+  var GTM = 'GTM-M8DZTNN6';
   if (location.hostname !== 'montanacontracting.com') return;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
   window.gtag('config', ID);
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 
-  function load() {
+  function add(src) {
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    s.src = src;
     document.head.appendChild(s);
+  }
+  function load() {
+    add('https://www.googletagmanager.com/gtag/js?id=' + ID);
+    add('https://www.googletagmanager.com/gtm.js?id=' + GTM);
   }
   if (document.readyState === 'complete') load();
   else window.addEventListener('load', load, { once: true });

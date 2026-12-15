@@ -33,6 +33,9 @@ function run(hostname, readyState = 'loading') {
   return { window, appended, listeners, docListeners };
 }
 
+// gtag() calls only; Tag Manager's own start entry is a plain object.
+const gtagCalls = r => r.window.dataLayer.filter(a => typeof a.length === 'number').map(a => [...a]);
+
 test('only the production host reports, so previews and local builds stay out of the data', () => {
   for (const host of ['localhost', '127.0.0.1', 'montana-contracting-abc.vercel.app', 'www.montanacontracting.com']) {
     const r = run(host);
@@ -45,20 +48,34 @@ test('gtag.js waits for page load and uses the measurement ID', () => {
   const r = run('montanacontracting.com');
   assert.equal(r.appended.length, 0, 'not loaded before the page finishes');
   r.listeners.load();
-  assert.equal(r.appended.length, 1);
   assert.equal(r.appended[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-1YKLCTB80N');
   assert.equal(r.appended[0].async, true);
-  const config = r.window.dataLayer.map(a => [...a]).find(a => a[0] === 'config');
+  const config = gtagCalls(r).find(a => a[0] === 'config');
   assert.deepEqual(JSON.parse(JSON.stringify(config)), ['config', 'G-1YKLCTB80N']);
   const late = run('montanacontracting.com', 'complete');
-  assert.equal(late.appended.length, 1, 'loads at once if the page already finished');
+  assert.equal(late.appended.length, 2, 'loads at once if the page already finished');
+});
+
+test('Tag Manager loads after the page, from the same file, and GA4 stays a single tag', () => {
+  const r = run('montanacontracting.com');
+  assert.equal(r.appended.length, 0, 'not loaded before the page finishes');
+  const start = r.window.dataLayer.find(e => e && e.event === 'gtm.js');
+  assert.ok(start && typeof start['gtm.start'] === 'number', 'gtm.js start event queued');
+  r.listeners.load();
+  assert.deepEqual(r.appended.map(s => s.src), [
+    'https://www.googletagmanager.com/gtag/js?id=G-1YKLCTB80N',
+    'https://www.googletagmanager.com/gtm.js?id=GTM-M8DZTNN6'
+  ]);
+  assert.ok(r.appended.every(s => s.async === true));
+  const configs = r.window.dataLayer.filter(a => a && a[0] === 'config');
+  assert.equal(configs.length, 1, 'GA4 is configured once; the container must not add a second GA4 tag');
 });
 
 test('phone and email taps are recorded as lead events', () => {
   const r = run('montanacontracting.com');
   const click = href => r.docListeners.click({ target: { closest: () => ({ getAttribute: () => href, textContent: ' (845) 398-1778 ' }) } });
   click('tel:+18453981778'); click('mailto:info@montanacontracting.com');
-  const events = r.window.dataLayer.map(a => [...a]).filter(a => a[0] === 'event');
+  const events = gtagCalls(r).filter(a => a[0] === 'event');
   assert.deepEqual(JSON.parse(JSON.stringify(events.map(e => e[1]))), ['phone_click', 'email_click']);
   assert.equal(events[0][2].link_location, '/projects/x/');
   r.docListeners.click({ target: { closest: () => null } });
