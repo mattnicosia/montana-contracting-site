@@ -216,6 +216,47 @@
     ]
   },
   {
+    "slug": "andes-away",
+    "title": "Andes Away",
+    "category": "Residential",
+    "location": "Andes, NY",
+    "type": "Custom Home",
+    "architect": "RDK Architect, Englewood, NJ",
+    "description": [
+      "A three-bedroom house on Route 28 in Andes, clad in black vertical tongue-and-groove siding under a matte black standing seam roof. The great room rises two stories to a glass gable and opens to the pond through a sixteen-foot folding glass wall.",
+      "The slab is the finished floor. Radiant heat runs through the entire slab, so every drain, pipe, and riser was set before the pour and the concrete was troweled smooth for polishing.",
+      "Upstairs, a loft, an office, and the third bedroom open onto a cantilevered balcony with a cable rail. The kitchen runs black cabinetry against light oak uppers, and all three baths carry matte black fixtures."
+    ],
+    "images": [
+      "assets/photos/projects/andes-away-01.jpg",
+      "assets/photos/projects/andes-away-02.jpg",
+      "assets/photos/projects/andes-away-03.jpg",
+      "assets/photos/projects/andes-away-04.jpg",
+      "assets/photos/projects/andes-away-05.jpg",
+      "assets/photos/projects/andes-away-06.jpg",
+      "assets/photos/projects/andes-away-07.jpg",
+      "assets/photos/projects/andes-away-08.jpg",
+      "assets/photos/projects/andes-away-09.jpg",
+      "assets/photos/projects/andes-away-10.jpg",
+      "assets/photos/projects/andes-away-11.jpg",
+      "assets/photos/projects/andes-away-12.jpg",
+      "assets/photos/projects/andes-away-13.jpg",
+      "assets/photos/projects/andes-away-14.jpg",
+      "assets/photos/projects/andes-away-15.jpg",
+      "assets/photos/projects/andes-away-16.jpg",
+      "assets/photos/projects/andes-away-17.jpg",
+      "assets/photos/projects/andes-away-18.jpg",
+      "assets/photos/projects/andes-away-19.jpg",
+      "assets/photos/projects/andes-away-20.jpg",
+      "assets/photos/projects/andes-away-21.jpg",
+      "assets/photos/projects/andes-away-22.jpg",
+      "assets/photos/projects/andes-away-23.jpg",
+      "assets/photos/projects/andes-away-24.jpg",
+      "assets/photos/projects/andes-away-25.jpg",
+      "assets/photos/projects/andes-away-27.jpg"
+    ]
+  },
+  {
     "slug": "gym-englewood",
     "title": "The Gym Englewood",
     "category": "Commercial",
