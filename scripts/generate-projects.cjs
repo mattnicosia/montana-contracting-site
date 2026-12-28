@@ -115,7 +115,7 @@ function detail(p, next) {
 <main id="main">
 <div class="pd__hero${p.video ? ' pd__hero--film' : ''}">
 ${hero}
-<div class="pd__hero-scrim"></div><div class="pd__hero-inner"><div class="pd__tags"><span class="pd__tag">${esc(p.category)}</span><span class="pd__tag pd__tag--ghost">${esc(p.location)}</span><span class="pd__tag pd__tag--ghost">${esc(p.type)}</span></div><h1 class="pd__title">${esc(p.title)}</h1></div>
+<div class="pd__hero-scrim"></div><div class="pd__hero-inner"><div class="pd__tags"><span class="pd__tag">${esc(p.category)}</span><span class="pd__tag pd__tag--ghost">${esc(p.location)}</span><span class="pd__tag pd__tag--ghost">${esc(p.type)}</span></div>${headings.projects[p.slug] ? `<h1><span class="pd__title">${esc(p.title)}</span> <span class="pd__h1">${esc(headings.projects[p.slug])}</span></h1>` : `<h1 class="pd__title">${esc(p.title)}</h1>`}</div>
 </div>
 <div class="pd__body"><div class="pd__lead"><dl class="pd__facts">${facts.map(([label,value]) => `<div><dt class="pd__fact-lab">${esc(label)}</dt><dd class="pd__fact-val">${esc(value)}</dd></div>`).join('')}</dl><div class="pd__desc">${paragraphs.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>
 ${press}
@@ -130,11 +130,12 @@ ${gallery ? `<section class="pd__gallery" aria-labelledby="gallery-title"><h2 cl
 function index() {
   const cards = published.map(p => `<a class="pcard" href="${projectPath(p)}"><div class="pcard__img">${img(p.images[0], 800, '(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 420px', `alt="${esc(p.title)}" loading="lazy" decoding="async"`)}</div><h2>${esc(p.title)}</h2><div class="pcard__meta"><span class="navy">${esc(p.category)}</span><span>${esc(p.location)}</span><span>${esc(p.type)}</span></div></a>`).join('\n');
   const summary = `Explore ${published.length} Montana Contracting projects across New York and New Jersey.`;
-  return documentHTML('All Projects', summary, '/projects/', published[0].images[0], `${bar(true)}<main id="main"><div class="pall__head"><div class="pall__k"><i aria-hidden="true"></i>Selected Works</div><h1>All Projects</h1><p>${summary}</p></div><div class="pall__grid">${cards}</div></main>`);
+  return documentHTML('All Projects', summary, '/projects/', published[0].images[0], `${bar(true)}<main id="main"><div class="pall__head"><div class="pall__k"><i aria-hidden="true"></i>Selected Works</div><p class="pall__title">All Projects</p><h1 class="pd__h1">${esc(headings.allProjects)}</h1><p>${summary}</p></div><div class="pall__grid">${cards}</div></main>`);
 }
 
 // Service and county pages. Copy lives in data/landing-pages.json.
 const landing = require('../data/landing-pages.json');
+const headings = require('../data/headings.json');
 const bySlug = Object.fromEntries(projects.map(p => [p.slug, p]));
 const servicePath = s => '/' + s.slug + '/';
 const areaPath = a => '/areas/' + a.slug + '/';
@@ -147,7 +148,7 @@ function landingNav(current) {
   const a = landing.areas.map(x => `<a href="${areaPath(x)}"${x.slug === current ? ' aria-current="page"' : ''}>${esc(x.name)}${x.state === 'NJ' ? ', NJ' : ''}</a>`).join('');
   return `<nav class="lp__links" aria-label="Services and areas"><div><div class="lp__links-k">Services</div>${s}</div><div><div class="lp__links-k">Where we build</div>${a}</div></nav>`;
 }
-function landingPage({route, title, tags, h1, heroSlug, projectSlugs, full, current, service}) {
+function landingPage({route, title, tags, headline, h1, heroSlug, projectSlugs, full, current, service}) {
   const list = projectSlugs.map(s => { const p = bySlug[s]; if (!p || p.placeholder) throw new Error('Landing page references a missing or unfinished project: ' + s); return p; });
   const hero = bySlug[heroSlug];
   const heroImage = hero.images[1] || hero.images[0];
@@ -164,7 +165,7 @@ function landingPage({route, title, tags, h1, heroSlug, projectSlugs, full, curr
 <main id="main">
 <div class="pd__hero">
 <div class="pd__hero-photo">${img(heroImage, 1600, '(max-aspect-ratio: 4/3) 130vh, 100vw', `alt="${esc(hero.title)}" fetchpriority="high"`)}</div>
-<div class="pd__hero-scrim"></div><div class="pd__hero-inner"><div class="pd__tags">${tags.map((t, i) => `<span class="pd__tag${i ? ' pd__tag--ghost' : ''}">${esc(t)}</span>`).join('')}</div><h1 class="pd__title lp__title">${esc(h1)}</h1></div>
+<div class="pd__hero-scrim"></div><div class="pd__hero-inner"><div class="pd__tags">${tags.map((t, i) => `<span class="pd__tag${i ? ' pd__tag--ghost' : ''}">${esc(t)}</span>`).join('')}</div><p class="pd__title lp__title">${esc(headline)}</p><h1 class="pd__h1">${esc(h1)}</h1></div>
 </div>
 <div class="pd__body">
 <div class="lp__projs">${list.map(p => landingProject(p, full)).join('\n')}</div>
@@ -178,13 +179,14 @@ ${landingNav(current)}
 const countyPlace = a => ({'@type':'AdministrativeArea','name':`${a.name}, ${a.state === 'NJ' ? 'New Jersey' : 'New York'}`});
 function landingOutputs(files) {
   for (const s of landing.services) {
-    files.set(s.slug + '/index.html', landingPage({route:servicePath(s), title:s.title, tags:[s.nav, 'Since 1984'], h1:s.nav, heroSlug:s.hero, projectSlugs:s.projects, full:false, current:s.slug,
+    files.set(s.slug + '/index.html', landingPage({route:servicePath(s), title:s.title, tags:[s.nav, 'Since 1984'], headline:s.nav, h1:headings.services[s.slug], heroSlug:s.hero, projectSlugs:s.projects, full:false, current:s.slug,
       service:{name:s.nav, type:s.nav === 'Commercial' ? 'Commercial construction' : 'Custom home building', area:landing.areas.map(countyPlace)}}));
   }
   for (const a of landing.areas) {
     const label = `${a.name}, ${a.state}`;
     files.set('areas/' + a.slug + '/index.html', landingPage({route:areaPath(a), title:`General Contractor in ${label}`, tags:['General Contractor', label],
-      h1:`${a.name.replace(' ', '\u00a0')}'s Most\u00a0Ambitious\u00a0Work`, heroSlug:a.projects[0], projectSlugs:a.projects, full:true, current:a.slug,
+      h1:`General Contractor in ${a.name}, ${a.state === 'NJ' ? 'New Jersey' : 'New York'}`,
+      headline:`${a.name.replace(' ', '\u00a0')}'s Most\u00a0Ambitious\u00a0Work`, heroSlug:a.projects[0], projectSlugs:a.projects, full:true, current:a.slug,
       service:{name:`General contracting in ${label}`, type:'General contracting', area:countyPlace(a)}}));
   }
   return [...landing.services.map(servicePath), ...landing.areas.map(areaPath)];

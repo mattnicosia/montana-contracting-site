@@ -9,6 +9,7 @@ const variants = require('../data/image-variants.json');
 const largestCopy = src => '/assets/web/' + src.replace(/^assets\//,'').replace(/\.[a-z]+$/i,'') + '-' + Math.max(...variants[src].widths) + '.webp';
 const root = path.resolve(__dirname, '..');
 const generated = outputs();
+const headings = require('../data/headings.json');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 test('committed documents match the shared data and generator', () => {
@@ -20,7 +21,9 @@ test('each project has initial content, sharing tags, ordinary links, and every 
   for (const p of projects) {
     const html = generated.get(`projects/${p.slug}/index.html`);
     const url = `https://montanacontracting.com/projects/${p.slug}/`;
-    assert.ok(html.includes(`<h1 class="pd__title">${esc(p.title)}</h1>`), p.slug);
+    const line = headings.projects[p.slug];
+    assert.ok(html.includes(line ? `<h1><span class="pd__title">${esc(p.title)}</span> <span class="pd__h1">${esc(line)}</span></h1>` : `<h1 class="pd__title">${esc(p.title)}</h1>`), p.slug);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, p.slug);
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
     assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
     for (const field of ['og:title', 'og:description', 'og:image', 'twitter:title', 'twitter:description', 'twitter:image']) assert.ok(html.includes(`="${field}" content="`), field);
@@ -199,6 +202,8 @@ test('service and county pages: built only from approved project text, linked, i
     assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
     assert.ok(html.includes(`<link rel="canonical" href="https://montanacontracting.com${route}">`), file);
     assert.ok(!/noindex/.test(html), file);
+    const service = landing.services.find(x => file === x.slug + '/index.html');
+    if (service) assert.ok(html.includes(`<h1 class="pd__h1">${headings.services[service.slug]}</h1>`), file);
     for (const s of slugs) {
       const p = projects.find(x => x.slug === s);
       assert.ok(html.includes(`href="/projects/${s}/"`), `${file} links ${s}`);
@@ -209,7 +214,8 @@ test('service and county pages: built only from approved project text, linked, i
     assert.ok(!/[\u2013\u2014]/.test(html), `${file} has no dashes`);
     const area = landing.areas.find(a => file === 'areas/' + a.slug + '/index.html');
     if (area) {
-      assert.ok(html.includes(`${area.name.replace(' ', '\u00a0')}&#39;s Most\u00a0Ambitious\u00a0Work</h1>`), file);
+      assert.ok(html.includes(`${area.name.replace(' ', '\u00a0')}&#39;s Most\u00a0Ambitious\u00a0Work</p>`), file);
+      assert.ok(html.includes(`<h1 class="pd__h1">General Contractor in ${area.name}, ${area.state === 'NJ' ? 'New Jersey' : 'New York'}</h1>`), file);
       assert.ok(html.includes(`<title>General Contractor in ${area.name}, ${area.state} | Montana Contracting</title>`), file);
     }
   }
