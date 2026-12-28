@@ -1,0 +1,27 @@
+{
+  "_note": "Search headings approved by Matt (Dec 10, 2026). Each one shows as a small line under the large page title. Change the wording only with the client's approval. Home and People keep their own headings.",
+  "allProjects": "Our Custom Home & Commercial Construction Projects | New York, New Jersey",
+  "services": {
+    "custom-homes": "Custom Home Building in the Hudson Valley Region",
+    "commercial": "Commercial Construction Services across New York and New Jersey"
+  },
+  "projects": {
+    "hudson-river-house": "Custom Home in Croton-on-Hudson, NY",
+    "multi-generational-house": "Custom Residential Construction for Multi-Generational Home",
+    "twisted-ridge": "Hudson Valley, NY Custom Home Development and Construction",
+    "palisades-mod-ranch": "Custom Home Design and Construction in Palisades, NY",
+    "custom-home-tuxedo-ny": "Custom Home Development in Tuxedo, NY",
+    "saugerties-residence": "Custom Home Construction and Design in Saugerties, NY",
+    "catskills-cabin": "Custom Residential Construction in Catskills, NY",
+    "dairyland-chefs-warehouse": "Commercial Construction in the Bronx, NY",
+    "dunkin-greenwood-lake": "Ground-Up Retail Commercial Construction",
+    "dunkin-new-city": "Commercial Interior Renovation Design and Development",
+    "nyack-fresh-market": "Grocery Store Construction in New York and New Jersey",
+    "catch-air-nanuet": "Indoor Entertainment Commercial Construction",
+    "gym-englewood": "Commercial Construction and Renovation in New Jersey",
+    "monte-nido-new-city": "Treatment Center Construction Development in New York",
+    "monte-nido-west-nyack": "Treatment Center Commercial Medical Construction",
+    "piaule-catskill": "Hospitality Commercial Hotel Construction",
+    "rivers-bend-farm": "Hospitality Farm Agriculture Construction"
+  }
+}
